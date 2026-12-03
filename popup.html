@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light" />
+  <title>自动翻译</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="pop">
+    <header class="head">
+      <img src="icons/icon32.png" alt="" class="logo" />
+      <div class="titles">
+        <h1>自动翻译</h1>
+        <p class="host" id="host" title="">读取中…</p>
+      </div>
+      <button class="text-btn" id="openOptions" type="button" title="打开设置" aria-label="打开设置">设置</button>
+    </header>
+
+    <main>
+      <section class="block">
+        <div class="block-head">
+          <span class="label" id="providerLabel">翻译引擎</span>
+          <span class="badge" id="providerBadge"></span>
+        </div>
+        <div class="provider" id="provider" role="group" aria-labelledby="providerLabel">
+          <button type="button" data-value="google" aria-pressed="false">
+            <span class="provider-name">谷歌翻译</span>
+            <span class="provider-note">免费 · 无需密钥</span>
+            <span class="provider-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-value="custom" aria-pressed="false">
+            <span class="provider-name">自定义 API</span>
+            <span class="provider-note">DeepL / OpenAI 等</span>
+            <span class="provider-check" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button class="hint" id="providerHint" type="button" hidden></button>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <span class="label">翻译方向</span>
+          <span class="badge quiet" id="srcBadge">自动识别原文</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-from" id="sourceName" title="原文语言">自动识别</span>
+          <span class="lang-arrow" aria-hidden="true">→</span>
+          <div class="select-wrap">
+            <select id="lang" aria-label="目标语言"></select>
+            <svg class="chev" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M2.5 4.5 6 8l3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <input id="langCustom" class="text-input" type="text" placeholder="语言代码，如 pt-BR" aria-label="自定义目标语言代码" hidden />
+      </section>
+
+      <button class="primary" id="action" type="button">翻译此页</button>
+
+      <div class="status" id="status" role="status" aria-live="polite" aria-atomic="true">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-text" id="statusText">正在读取页面状态…</span>
+      </div>
+      <div class="progress" id="progress" hidden><i id="progressFill"></i></div>
+
+      <section class="auto">
+        <div class="auto-text">
+          <div class="auto-title">自动翻译此网站</div>
+          <div class="auto-sub" id="autoSub">下次打开该站点时直接显示译文</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="autoSite" aria-label="自动翻译此网站" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </section>
+    </main>
+
+    <footer>
+      <span class="kbd-hint" id="shortcutHint" title="可在浏览器扩展快捷键设置中修改">
+        <kbd>Alt</kbd><span>+</span><kbd>T</kbd> 切换原文
+      </span>
+      <a href="#" id="settingsLink">高级设置</a>
+    </footer>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

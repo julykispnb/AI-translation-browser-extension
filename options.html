@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light" />
+  <title>自动翻译 · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-main">
+        <img src="icons/icon48.png" alt="" class="logo" />
+        <div class="hero-copy">
+          <p class="eyebrow">AUTO TRANSLATE · SETTINGS</p>
+          <h1>翻译设置</h1>
+          <p class="lede">选择翻译引擎、目标语言与自动翻译规则。设置只保存在本机浏览器中。</p>
+        </div>
+      </div>
+      <span class="shortcut-chip"><kbd>Alt</kbd><span>+</span><kbd>T</kbd> 快速切换</span>
+    </header>
+
+    <div class="layout">
+      <aside class="rail" aria-label="设置分区">
+        <nav>
+          <a href="#section-source" class="active">翻译来源</a>
+          <a href="#section-language">语言</a>
+          <a href="#section-auto">自动翻译</a>
+        </nav>
+        <p class="rail-note">改完记得点「保存设置」。</p>
+      </aside>
+
+      <main class="content">
+        <!-- 翻译来源 -->
+        <section class="panel" id="section-source">
+          <div class="panel-head">
+            <h2>翻译来源</h2>
+            <p>默认使用的引擎，可随时在弹出面板中临时切换。</p>
+          </div>
+
+          <div class="radio-group">
+            <label class="radio" data-provider="google">
+              <input type="radio" name="provider" value="google" />
+              <div class="radio-body">
+                <strong>谷歌翻译<span class="pill free">免费</span></strong>
+                <span>调用谷歌网页翻译接口，无需密钥、开箱即用。若所在网络无法直连谷歌，请改用自定义 API 或填写代理地址。</span>
+              </div>
+            </label>
+
+            <label class="radio" data-provider="custom">
+              <input type="radio" name="provider" value="custom" />
+              <div class="radio-body">
+                <strong>自定义第三方 API<span class="pill">可配置</span></strong>
+                <span>支持任意 HTTP 接口（DeepL、OpenAI 兼容服务、自建翻译服务等），可自定义地址、密钥、请求体与响应解析路径。</span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- 谷歌翻译 -->
+        <section class="panel sub-panel" id="googleCard">
+          <div class="panel-head small">
+            <h2>谷歌翻译</h2>
+            <p>一般无需修改。</p>
+          </div>
+
+          <div class="field">
+            <label for="googleBase">接口地址</label>
+            <input id="googleBase" type="text" spellcheck="false" placeholder="https://translate.googleapis.com" />
+            <p class="tip">默认 <code>https://translate.googleapis.com</code>。如无法直连，可换成自建反向代理的地址（需支持 <code>/translate_a/single</code> 路径）。</p>
+          </div>
+        </section>
+
+        <!-- 自定义 API -->
+        <section class="panel sub-panel" id="customCard">
+          <div class="panel-head small">
+            <h2>自定义 API</h2>
+            <p>用占位符拼装请求。密钥只保存在本机。</p>
+          </div>
+
+          <div class="field">
+            <label for="preset">快速填充模板</label>
+            <select id="preset">
+              <option value="">选择一个常见服务的配置…</option>
+              <option value="openai">OpenAI 兼容（Chat Completions）</option>
+              <option value="deepl">DeepL</option>
+              <option value="generic">通用 GET 接口</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="apiUrl">接口地址 <span class="req">必填</span></label>
+            <input id="apiUrl" type="text" spellcheck="false" placeholder="https://api.example.com/translate" />
+            <p class="tip">可用占位符：<code>{{text}}</code>（自动 URL 编码）、<code>{{textUrl}}</code>、<code>{{target}}</code>、<code>{{source}}</code>。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="apiMethod">请求方法</label>
+              <select id="apiMethod">
+                <option value="POST">POST</option>
+                <option value="GET">GET</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="apiKey">密钥 / Token</label>
+              <input id="apiKey" type="password" spellcheck="false" placeholder="在模板中用 {{key}} 引用" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="apiHeaders">请求头（JSON）</label>
+            <textarea id="apiHeaders" rows="4" spellcheck="false"></textarea>
+            <p class="tip">标准 JSON 对象，值里可用 <code>{{key}}</code> 引用上面的密钥。</p>
+          </div>
+
+          <div class="field">
+            <label for="apiBody">请求体模板</label>
+            <textarea id="apiBody" rows="6" spellcheck="false"></textarea>
+            <p class="tip">请求体中的 <code>{{text}}</code> 会自动做 JSON 转义；表单格式请用 <code>{{textUrl}}</code>（URL 编码）。GET 请求可留空。</p>
+          </div>
+
+          <div class="field">
+            <label for="apiPath">响应路径</label>
+            <input id="apiPath" type="text" spellcheck="false" placeholder="例如 data.translations.0.text" />
+            <p class="tip">译文在返回 JSON 中的位置，用点号分隔，数组用下标。留空则要求接口直接返回纯文本译文。例：DeepL 为 <code>translations.0.text</code>，OpenAI 为 <code>choices.0.message.content</code>。</p>
+          </div>
+
+          <div class="test-row">
+            <button id="testBtn" class="btn" type="button">测试连接</button>
+            <span id="testResult" class="test-result" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <!-- 语言 -->
+        <section class="panel" id="section-language">
+          <div class="panel-head">
+            <h2>语言</h2>
+            <p>决定原文识别方式与翻译方向。</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="sourceLang">原文语言</label>
+              <select id="sourceLang"></select>
+            </div>
+            <div class="field">
+              <label for="targetLang">目标语言</label>
+              <select id="targetLang"></select>
+            </div>
+          </div>
+
+          <div class="field" id="customLangField" hidden>
+            <label for="customLang">自定义目标语言代码</label>
+            <input id="customLang" type="text" spellcheck="false" placeholder="例如 pt-BR、zh-Hant" />
+            <p class="tip">会原样传给翻译接口，需接口支持该语言代码。</p>
+          </div>
+        </section>
+
+        <!-- 自动翻译 -->
+        <section class="panel" id="section-auto">
+          <div class="panel-head">
+            <h2>自动翻译</h2>
+            <p>打开页面时自动显示译文。站点规则优先于全局开关。</p>
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div class="switch-title">所有网站默认自动翻译</div>
+              <div class="switch-sub">建议只在需要时开启，或在下方为特定站点单独设置。</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="autoTranslate" />
+              <span class="track" aria-hidden="true"></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="field-label">站点规则</span>
+            <div id="siteRules" class="rules"></div>
+            <p class="tip">在弹出面板里打开「自动翻译此网站」即可添加规则，这里可以统一管理。</p>
+          </div>
+
+          <div class="field">
+            <label for="excludedSites">永不翻译的站点</label>
+            <textarea id="excludedSites" rows="3" spellcheck="false" placeholder="每行一个域名，例如：&#10;mail.google.com&#10;github.com"></textarea>
+            <p class="tip">子域名同样生效；支持直接粘贴网址，保存时会自动整理为域名。</p>
+          </div>
+        </section>
+
+        <footer class="savebar">
+          <div class="savebar-inner">
+            <div class="save-left">
+              <button id="resetBtn" class="link-btn" type="button">恢复默认设置</button>
+              <span class="save-hint"><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> 保存</span>
+            </div>
+            <div class="save-right">
+              <span id="saveStatus" class="save-status" role="status" aria-live="polite"></span>
+              <button id="saveBtn" class="btn primary" type="button">保存设置</button>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

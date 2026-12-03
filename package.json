@@ -1,0 +1,21 @@
+{
+  "name": "auto-translate-extension",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Chrome/Edge MV3 extension: one-click whole-page translation with Google Translate or a custom HTTP API.",
+  "scripts": {
+    "test": "node tools/test_engine.js && node tools/test_shared.js && node tools/test_dom.js && node tools/test_manifest.js",
+    "test:unit": "node tools/test_engine.js && node tools/test_shared.js && node tools/test_manifest.js",
+    "test:dom": "node tools/test_dom.js",
+    "visual": "node tools/visual.js",
+    "e2e": "node tools/e2e.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "playwright-core": "^1.65.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
